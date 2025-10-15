@@ -1,0 +1,241 @@
+﻿/* Preview Panel */
+.preview-panel {
+    position: relative;
+	overflow:scroll;
+}
+
+    .preview-panel h3 {
+        position: sticky;
+        top: 0;
+        background-color: var(--surface-color);
+        padding: 1rem 0;
+        margin: -1rem 0 1rem;
+        z-index: 10;
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+/* Canvas Container */
+.canvas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Image Container */
+.image-container {
+    background-color: var(--surface-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+    .image-container:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-4px);
+    }
+
+.image-label {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.image-container canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Download Buttons */
+.download-button {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    background-color: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: 0.75rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+    .download-button:hover {
+        background-color: var(--background-color);
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+    }
+
+.download-all-button {
+    width: 100%;
+    padding: 1.25rem;
+    margin-top: 2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+    .download-all-button:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+    }
+
+    .download-all-button.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+        .download-all-button.loading svg {
+            animation: spin 1s linear infinite;
+        }
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* Download Progress Indicator - Thêm vào file preview.css */
+
+/* Progress Container */
+.download-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+    /* Progress Circle SVG */
+    .download-progress svg {
+        width: 20px;
+        height: 20px;
+        animation: rotate 2s linear infinite;
+    }
+
+    .download-progress circle {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+    }
+
+        .download-progress circle:first-child {
+            stroke-opacity: 0.3;
+        }
+
+        .download-progress circle:last-child {
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.3s ease;
+            transform-origin: center;
+        }
+
+    /* Progress Text */
+    .download-progress span {
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+/* Loading State Enhancements */
+.download-all-button.processing {
+    background-color: var(--primary-color);
+    opacity: 0.9;
+}
+
+    .download-all-button.processing:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+/* Rotate Animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Progress Bar Alternative Style */
+.download-progress-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background-color: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+    .download-progress-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background-color: var(--primary-color);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+        width: var(--progress, 0%);
+    }
+
+/* Enhanced Image Container States During Processing */
+.image-container.processing {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.image-container.completed {
+    opacity: 1;
+    border-color: var(--success-color, #10b981);
+}
+
+/* Success Indicator */
+.download-complete {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--success-color, #10b981);
+}
+
+    .download-complete svg {
+        width: 20px;
+        height: 20px;
+        animation: checkmark 0.3s ease-out;
+    }
+
+@keyframes checkmark {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}

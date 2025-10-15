@@ -1,0 +1,312 @@
+﻿/* Mobile Tabs Navigation */
+.mobile-tabs {
+    display: none;
+}
+
+/* Mobile Breakpoint Styles */
+@media (max-width: 768px) {
+    /* Base Layout */
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden; /* Prevent body scroll */
+        background: var(--background-color);
+    }
+
+    .app-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden; /* Prevent container scroll */
+    }
+
+    /* Mobile Tabs */
+    .mobile-tabs {
+        display: block;
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.75rem 1rem;
+        z-index: 50;
+    }
+
+    .tab-buttons {
+        display: flex;
+        justify-content: center;
+        background: var(--background-color);
+        padding: 0.25rem;
+        border-radius: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .tab-button {
+        flex: 1;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border-radius: 0.625rem;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .tab-button.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        display: block !important;
+        width: 100%;
+        position: relative;
+        overflow: hidden; /* Hide main content overflow */
+    }
+
+    /* Panel Base Styles */
+    .control-panel,
+    .preview-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100% !important;
+        background: white;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        overflow-y: auto !important; /* Enable vertical scroll */
+        -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+        padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); /* Space for button */
+    }
+
+    /* Hide preview panel by default */
+    .preview-panel {
+        display: none;
+    }
+
+    /* Panel States */
+    .panel-active {
+        display: block !important;
+        animation: fadeIn 0.2s ease;
+    }
+
+    .panel-inactive {
+        display: none !important;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Panel Sections */
+    .panel-section {
+        margin-bottom: 2rem;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+        .panel-section:last-child {
+            margin-bottom: 5rem;
+        }
+
+    /* Text Content Area */
+    .text-input {
+        width: 100%;
+        min-height: 120px;
+        padding: 0.875rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+    }
+
+    /* Upload Area */
+    .upload-area {
+        min-height: 150px;
+        border: 2px dashed var(--border-color);
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 1rem 0;
+        background: var(--background-color);
+        transition: border-color 0.2s ease;
+    }
+
+        .upload-area.drag-over {
+            border-color: var(--primary-color);
+        }
+
+    /* Style Controls */
+    .style-group {
+        margin-bottom: 2rem;
+    }
+
+    .color-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    input[type="color"],
+    input[type="range"],
+    select {
+        width: 100%;
+        height: 2.75rem;
+        margin-bottom: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    /* Canvas Container */
+    .canvas-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-bottom: 0; /* Remove extra padding */
+    }
+    /* Image Container */
+    .image-container {
+        width: 100%;
+        background: white;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* Download Button */
+    .download-button {
+        width: 100%;
+        padding: 0.875rem;
+        margin-top: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        background: white;
+        color: var(--text-primary);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+    }
+
+    /* Download All Button */
+    .download-all-button {
+        width: 100%;
+        padding: 1rem;
+        margin: 1.5rem 0 2rem; /* Adjust margins */
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+        .download-all-button:active {
+            transform: translateY(1px);
+        }
+
+    /* Panel Base Styles adjustment */
+    .control-panel,
+    .preview-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100% !important;
+        background: white;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        /* Adjust bottom padding to account for the primary button */
+        padding-bottom: calc(4rem + 1.5rem);
+    }
+
+    /* Primary Button (Add Text to Images) */
+    .primary-button {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 4rem;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        font-weight: 600;
+        font-size: 1rem;
+        z-index: 1000;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0;
+    }
+
+    /* Safe Area Support */
+    @supports (padding: max(0px)) {
+        .mobile-tabs {
+            padding-top: max(0.75rem, env(safe-area-inset-top));
+        }
+
+        .control-panel,
+        .preview-panel {
+            padding-bottom: max(calc(4rem + 1.5rem), calc(4rem + env(safe-area-inset-bottom) + 1.5rem));
+        }
+
+        .primary-button {
+            height: max(4rem, calc(4rem + env(safe-area-inset-bottom)));
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* Ensure download-all-button has proper spacing */
+        .download-all-button {
+            margin-bottom: max(2rem, calc(2rem + env(safe-area-inset-bottom)));
+        }
+    }
+}
+input, textarea, select {
+    font-size: 16px; /* Minimum font size to prevent zoom on iOS */
+    max-height: 100%;
+}
+
+@media screen and (max-width: 768px) {
+    input, textarea, select {
+        font-size: 16px !important; /* Force minimum font size on mobile */
+    }
+}

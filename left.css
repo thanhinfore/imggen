@@ -1,0 +1,362 @@
+﻿/* Control Panel Base */
+.control-panel {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    height: calc(100vh - 140px);
+    overflow-y: auto;
+}
+
+    /* Custom Scrollbar */
+    .control-panel::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .control-panel::-webkit-scrollbar-track {
+        background: var(--background-color);
+        border-radius: 3px;
+    }
+
+    .control-panel::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 3px;
+    }
+
+/* Panel Sections */
+.panel-section {
+    position: relative;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+    .panel-section.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--primary-color);
+}
+
+.panel-section h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1;
+}
+
+/* Text Input Area */
+.text-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+    .text-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+
+    .text-input::placeholder {
+        color: var(--text-secondary);
+    }
+
+/* Upload Area */
+.upload-area {
+    min-height: 180px;
+    border: 1px dashed var(--border-color);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-color);
+    transition: border-color 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+    .upload-area.drag-over {
+        border-color: var(--primary-color);
+    }
+
+.upload-content {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.upload-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.file-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Style Controls */
+.style-group {
+    margin-bottom: 1.5rem;
+}
+
+.style-group-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* Color Controls */
+.color-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.color-picker label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.375rem;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+
+/* Position Select */
+.position-select {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    background-color: white;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+}
+
+/* Checkbox Controls */
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+    cursor: pointer;
+}
+
+.checkbox-input {
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    position: relative;
+}
+
+    .checkbox-input:checked {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+        .checkbox-input:checked::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+.checkbox-text {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+/* Background Controls */
+.bg-color-controls {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-color);
+    -webkit-appearance: none;
+}
+
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        background: var(--primary-color);
+        cursor: pointer;
+        border: 2px solid white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+/* Primary Button */
+.primary-button {
+    width: 100%;
+    height: 2.75rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 1.5rem;
+}
+
+    .primary-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .primary-button:not(:disabled):hover {
+        background: var(--primary-hover);
+    }
+
+/* Credit Input */
+.credit-input {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+}
+
+    .credit-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .control-panel {
+        height: auto;
+        padding: 1rem;
+    }
+
+    .panel-section {
+        margin-bottom: 1rem;
+    }
+
+    .section-header {
+        padding: 0.75rem 0;
+        margin-bottom: 1rem;
+    }
+
+    .upload-area {
+        min-height: 150px;
+    }
+
+    .primary-button {
+        position: fixed;
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        width: calc(100% - 2rem);
+        z-index: 100;
+    }
+}
+/* Button Container */
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Common Button Styles */
+.action-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+/* Primary Button */
+.action-button-primary {
+    background: #3b82f6;
+    color: white;
+}
+
+    .action-button-primary:hover {
+        background: #2563eb;
+    }
+
+/* Secondary Button */
+.action-button-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+    .action-button-secondary:hover {
+        background: #4b5563;
+    }
+
+/* Disabled State */
+.action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
